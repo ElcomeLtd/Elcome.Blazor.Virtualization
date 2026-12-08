@@ -22,7 +22,7 @@ jobs:
     - name: Setup .NET Core
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: latest # latest stable (GA) version
+        dotnet-version: 8.0.x
 
     - name: Restore workloads
       shell: bash
