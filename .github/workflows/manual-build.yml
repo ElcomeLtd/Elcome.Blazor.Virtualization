@@ -23,13 +23,20 @@ jobs:
       uses: actions/setup-dotnet@v6
       with:
         dotnet-version: latest # latest stable (GA) version
+
+    - name: Restore workloads
+      shell: bash
+      working-directory: src
+      run: dotnet workload restore
       
-    - name: Build Elcome.Blazor.Virtualization
+    - name: Build
       shell: bash
       run: dotnet pack -c Release -o ./publish "src/Elcome.Blazor.Virtualization"
 
     - name: Publish nuget package
+      shell: bash
       working-directory: publish
-      run: dotnet nuget push -k ${GITHUB_TOKEN} -s ${{env.NUGET_SOURCE}} *.nupkg
+      run: dotnet nuget push -k "$GITHUB_TOKEN" -s "$NUGET_SOURCE" *.nupkg
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        NUGET_SOURCE: https://nuget.pkg.github.com/ElcomeLtd/index.json
