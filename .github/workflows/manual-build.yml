@@ -22,13 +22,13 @@ jobs:
     - name: Setup .NET Core
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: latest # latest stable (GA) version
 
     - name: Restore workloads
       shell: bash
       working-directory: src
       run: dotnet workload restore
-      
+
     - name: Build
       shell: bash
       run: dotnet pack -c Release -o ./publish "src/Elcome.Blazor.Virtualization"
